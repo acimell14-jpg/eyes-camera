@@ -217,6 +217,16 @@ function sendPhoto() {
   statusText.textContent =
     "Foto berhasil dikirim. Silakan kembali ke EYES.";
 }
+  function backToEYES() {
+  if (!window.opener || window.opener.closed) {
+    statusText.textContent =
+      "Halaman EYES tidak ditemukan. Silakan buka kembali EYES.";
+    return;
+  }
+
+  window.opener.focus();
+  window.close();
+}
 </script>
 </body>
 </html>
