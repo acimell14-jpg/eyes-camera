@@ -210,14 +210,17 @@ function sendPhoto() {
   }
 
   window.opener.postMessage({
-    type: "EYES_CAMERA_PHOTO",
-    photo: photoData
-  }, parentOrigin);
+  type: "EYES_CAMERA_PHOTO",
+  photo: photoData
+}, parentOrigin);
 
-  statusText.textContent =
-    "Foto berhasil dikirim. Silakan kembali ke EYES.";
+document.getElementById("backButton").disabled = false;
+
+statusText.textContent =
+  "Foto berhasil dikirim. Silakan kembali ke EYES.";
 }
-  function backToEYES() {
+
+function backToEYES() {
   if (!window.opener || window.opener.closed) {
     statusText.textContent =
       "Halaman EYES tidak ditemukan. Silakan buka kembali EYES.";
